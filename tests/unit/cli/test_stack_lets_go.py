@@ -410,6 +410,20 @@ class TestAddResponsesAndWebSearch:
         # All four have keys, all four should be added
         assert provider_ids_in_calls == {"brave-search", "tavily-search", "bing-search", "nimble-search"}
 
+    def test_serpapi_is_added_after_existing_web_search_backends(self, monkeypatch: pytest.MonkeyPatch) -> None:
+        from ogx.cli.stack.lets_go import _add_responses_and_web_search
+        from ogx.core.datatypes import StackConfig
+
+        monkeypatch.setenv("SEARCHAPI_API_KEY", "searchapi-key")
+        monkeypatch.setenv("SERPAPI_API_KEY", "serpapi-key")
+        config = StackConfig(distro_name="test", providers={})
+
+        with patch("ogx.cli.stack.lets_go.cprint"):
+            _add_responses_and_web_search(config)
+
+        provider_ids = [provider.provider_id for provider in config.providers["web_search"]]
+        assert provider_ids.index("searchapi-search") < provider_ids.index("serpapi-search")
+
     def test_web_search_placeholder_when_no_key_set(self, monkeypatch: pytest.MonkeyPatch):
         from ogx.cli.stack.lets_go import _add_responses_and_web_search
         from ogx.core.datatypes import StackConfig
@@ -422,6 +436,7 @@ class TestAddResponsesAndWebSearch:
             "NIMBLE_API_KEY",
             "EXA_API_KEY",
             "SEARCHAPI_API_KEY",
+            "SERPAPI_API_KEY",
         ):
             monkeypatch.delenv(var, raising=False)
 
@@ -454,6 +469,7 @@ class TestAddResponsesAndWebSearch:
             "NIMBLE_API_KEY",
             "EXA_API_KEY",
             "SEARCHAPI_API_KEY",
+            "SERPAPI_API_KEY",
         ):
             monkeypatch.delenv(var, raising=False)
 

@@ -30,7 +30,7 @@ remote/
     watsonx/           # IBM WatsonX
   vector_io/           # Remote vector storage (chroma, elasticsearch, milvus, pgvector, qdrant, weaviate, etc.)
   files/               # Remote file storage (openai, s3)
-  web_search/          # Web search backends (bing, brave, exa, nimble, searchapi, serply, tavily)
+  web_search/          # Web search backends (bing, brave, exa, nimble, searchapi, serpapi, serply, tavily)
   __init__.py
 ```
 

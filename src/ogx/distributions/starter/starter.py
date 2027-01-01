@@ -45,6 +45,7 @@ from ogx.providers.remote.web_search.brave_search.config import BraveSearchConfi
 from ogx.providers.remote.web_search.exa_search.config import ExaSearchConfig
 from ogx.providers.remote.web_search.nimble_search.config import NimbleSearchConfig
 from ogx.providers.remote.web_search.searchapi_search.config import SearchApiSearchConfig
+from ogx.providers.remote.web_search.serpapi_search.config import SerpApiSearchConfig
 from ogx.providers.remote.web_search.serply_search.config import SerplySearchConfig
 from ogx.providers.remote.web_search.tavily_search.config import TavilySearchConfig
 from ogx_api import RemoteProviderSpec
@@ -163,6 +164,7 @@ def get_distribution_template(name: str = "starter") -> DistributionTemplate:
             BuildProvider(provider_type="remote::nimble-search"),
             BuildProvider(provider_type="remote::serply-search"),
             BuildProvider(provider_type="remote::searchapi-search"),
+            BuildProvider(provider_type="remote::serpapi-search"),
         ],
         "batches": [
             BuildProvider(provider_type="inline::reference"),
@@ -311,6 +313,11 @@ def get_distribution_template(name: str = "starter") -> DistributionTemplate:
                 provider_id="searchapi-search",
                 provider_type="remote::searchapi-search",
                 config=SearchApiSearchConfig.sample_run_config(f"~/.ogx/distributions/{name}"),
+            ),
+            Provider(
+                provider_id="serpapi-search",
+                provider_type="remote::serpapi-search",
+                config=SerpApiSearchConfig.sample_run_config(f"~/.ogx/distributions/{name}"),
             ),
         ],
     }

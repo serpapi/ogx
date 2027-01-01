@@ -1,0 +1,27 @@
+---
+description: "SerpApi web search backend for the web_search API."
+sidebar_label: Remote - Serpapi-Search
+title: remote::serpapi-search
+---
+
+# remote::serpapi-search
+
+## Description
+
+SerpApi web search backend for the web_search API.
+
+## Configuration
+
+| Field | Type | Required | Default | Description |
+|-------|------|----------|---------|-------------|
+| `timeout` | `float` | No | 30.0 | Overall HTTP timeout in seconds for requests to external services. |
+| `connect_timeout` | `float` | No | 10.0 | TCP connect timeout in seconds. Shorter than the overall timeout to fail fast on unreachable hosts. |
+| `api_key` | `SecretStr \| None` | No |  | The SerpApi API key. Can be overridden per-request via the X-OGX-Provider-Data header. |
+| `max_results` | `int` | No | 3 | The maximum number of first-page results to return when no search context size is specified. |
+
+## Sample Configuration
+
+```yaml
+api_key: ${env.SERPAPI_API_KEY:=}
+max_results: 3
+```

@@ -306,6 +306,11 @@ providers:
     config:
       api_key: ${env.TAVILY_SEARCH_API_KEY:=}
       max_results: 3
+  - provider_id: ${env.SERPAPI_API_KEY:+serpapi-search}
+    provider_type: remote::serpapi-search
+    config:
+      api_key: ${env.SERPAPI_API_KEY:=}
+      max_results: 3
   - provider_id: placeholder
     provider_type: inline::placeholder
   batches:

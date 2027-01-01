@@ -20,6 +20,7 @@ from ogx.providers.remote.web_search.brave_search.config import BraveSearchConfi
 from ogx.providers.remote.web_search.exa_search.config import ExaSearchConfig
 from ogx.providers.remote.web_search.nimble_search.config import NimbleSearchConfig
 from ogx.providers.remote.web_search.searchapi_search.config import SearchApiSearchConfig
+from ogx.providers.remote.web_search.serpapi_search.config import SerpApiSearchConfig
 from ogx.providers.remote.web_search.serply_search.config import SerplySearchConfig
 from ogx.providers.remote.web_search.tavily_search.config import TavilySearchConfig
 from ogx_api import ConnectorInput, ModelInput, ModelType
@@ -236,6 +237,11 @@ def get_distribution_template() -> DistributionTemplate:
             provider_id="${env.TAVILY_SEARCH_API_KEY:+tavily-search}",
             provider_type="remote::tavily-search",
             config=TavilySearchConfig.sample_run_config(__distro_dir__=_distro_dir),
+        ),
+        Provider(
+            provider_id="${env.SERPAPI_API_KEY:+serpapi-search}",
+            provider_type="remote::serpapi-search",
+            config=SerpApiSearchConfig.sample_run_config(__distro_dir__=_distro_dir),
         ),
         Provider(
             provider_id="placeholder",

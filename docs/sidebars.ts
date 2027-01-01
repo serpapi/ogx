@@ -234,6 +234,7 @@ const sidebars: SidebarsConfig = {
             'providers/web_search/remote_exa-search',
             'providers/web_search/remote_nimble-search',
             'providers/web_search/remote_searchapi-search',
+            'providers/web_search/remote_serpapi-search',
             'providers/web_search/remote_serply-search',
             'providers/web_search/remote_tavily-search'
           ],

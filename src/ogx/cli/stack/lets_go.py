@@ -277,6 +277,7 @@ def _add_responses_and_web_search(run_config: StackConfig) -> None:
         ("remote::serply-search", "serply-search"),
         ("remote::exa-search", "exa-search"),
         ("remote::searchapi-search", "searchapi-search"),
+        ("remote::serpapi-search", "serpapi-search"),
     ]
     web_search_registry = get_provider_registry().get(Api.web_search, {})
     existing_web_search: set[str] = {

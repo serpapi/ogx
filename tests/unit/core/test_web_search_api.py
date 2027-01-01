@@ -234,6 +234,7 @@ def test_generated_starter_config_has_web_search_section():
         "remote::nimble-search",
         "remote::serply-search",
         "remote::searchapi-search",
+        "remote::serpapi-search",
     ]
     assert "web_search" in config.apis
     assert "tool_runtime" not in config.apis

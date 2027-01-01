@@ -276,6 +276,11 @@ providers:
     config:
       api_key: ${env.SEARCHAPI_API_KEY:=}
       max_results: 3
+  - provider_id: serpapi-search
+    provider_type: remote::serpapi-search
+    config:
+      api_key: ${env.SERPAPI_API_KEY:=}
+      max_results: 3
   batches:
   - provider_id: reference
     provider_type: inline::reference

@@ -15,7 +15,7 @@ The starter distribution consists of the following provider configurations:
 | responses | `inline::builtin`                                                                                                                                                                                                                                                                                                                       |
 | files | `inline::localfs`                                                                                                                                                                                                                                                                                                                              |
 | inference | `remote::openai`, `remote::fireworks`, `remote::together`, `remote::ollama`, `remote::anthropic`, `remote::gemini`, `remote::groq`, `remote::sambanova`, `remote::vllm`, `remote::cerebras`, `remote::llama-openai-compat`, `remote::nvidia`, `inline::sentence-transformers` |
-| web_search | `remote::exa-search`, `remote::brave-search`, `remote::tavily-search`, `remote::nimble-search`, `remote::serply-search`, `remote::searchapi-search` |
+| web_search | `remote::exa-search`, `remote::brave-search`, `remote::tavily-search`, `remote::nimble-search`, `remote::serply-search`, `remote::searchapi-search`, `remote::serpapi-search` |
 | vector_io | `inline::faiss`, `inline::sqlite-vec`, `inline::milvus`, `remote::chromadb`, `remote::pgvector`, `remote::qdrant`, `remote::weaviate`, `remote::elasticsearch`, `remote::infinispan`                                                                                                                                                                 |
 
 ## Inference Providers
@@ -126,6 +126,7 @@ The following environment variables can be configured:
 - `NIMBLE_API_KEY`: Nimble Search API key
 - `SERPLY_API_KEY`: Serply Search API key
 - `SEARCHAPI_API_KEY`: SearchApi Search API key
+- `SERPAPI_API_KEY`: [SerpApi API key](https://serpapi.com/manage-api-key)
 
 ## Enabling Providers
 

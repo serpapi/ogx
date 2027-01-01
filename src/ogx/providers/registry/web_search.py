@@ -93,6 +93,16 @@ def available_providers() -> list[ProviderSpec]:
             provider_data_validator="ogx.providers.remote.web_search.searchapi_search.SearchApiSearchProviderDataValidator",
             description="SearchApi Search backend for the web_search API.",
         ),
+        RemoteProviderSpec(
+            api=Api.web_search,
+            adapter_type="serpapi-search",
+            provider_type="remote::serpapi-search",
+            module="ogx.providers.remote.web_search.serpapi_search",
+            config_class="ogx.providers.remote.web_search.serpapi_search.config.SerpApiSearchConfig",
+            pip_packages=[],
+            provider_data_validator="ogx.providers.remote.web_search.serpapi_search.SerpApiSearchProviderDataValidator",
+            description="SerpApi web search backend for the web_search API.",
+        ),
         InlineProviderSpec(
             api=Api.web_search,
             provider_type="inline::placeholder",
